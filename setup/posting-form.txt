@@ -1,0 +1,48 @@
+media:
+  input: uploads
+  output: /uploads
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+  maxsize: 20MB
+content:
+  - name: projects
+    label: Projects
+    type: collection
+    path: content/projects
+    filename: '{primary}.md'
+    view:
+      fields: [title, status, date, published]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Project name, type: string, required: true }
+      - { name: published, label: Show on the site, type: boolean, default: true }
+      - name: photos
+        label: Photos
+        description: The first photo is the cover.
+        type: image
+        options:
+          multiple: true
+      - { name: body, label: The story, type: text, description: Leave a blank line between paragraphs. }
+      - { name: type, label: Type, type: string, description: 'Furniture, Box, Cutting board, Toy. Use the same word each time, since these become the filters.' }
+      - name: status
+        label: Status
+        type: select
+        options:
+          values: [Finished, In progress, Prototype]
+      - { name: wood, label: Wood, type: string }
+      - { name: finish, label: Finish, type: string }
+      - { name: size, label: Size, type: string }
+      - { name: hours, label: Hours, type: string }
+      - { name: date, label: Date, type: date }
+  - name: site
+    label: Site text
+    type: file
+    path: content/site.yml
+    fields:
+      - { name: name, label: Site name, type: string }
+      - { name: intro, label: Introduction, type: text }
+      - { name: about, label: About, type: text }
